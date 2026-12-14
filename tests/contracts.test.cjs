@@ -1,0 +1,10 @@
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const {parsePageSize,isUtcInstant} = require('../.build/src/contracts.js');
+const {semanticTokens} = require('../.build/src/tokens.js');
+test('default size',()=>assert.equal(parsePageSize(undefined),25));
+test('bounded valid size',()=>{assert.equal(parsePageSize('1'),1);assert.equal(parsePageSize('100'),100)});
+test('reject invalid or ambiguous sizes',()=>{for(const x of ['0','101','01','1e2','-1','2.0',' 2','2\n',null,25,[], '999999'])assert.equal(parsePageSize(x),null)});
+test('canonical UTC instant',()=>assert.equal(isUtcInstant('2024-02-29T12:00:00.000Z'),true));
+test('invalid UTC instants',()=>{for(const x of ['2025-02-29T00:00:00.000Z','2024-02-30T00:00:00.000Z','2024-02-29T00:00:00Z','2024-02-29T24:00:00.000Z','2024-02-29T00:00:00.000+00:00',null])assert.equal(isUtcInstant(x),false)});
+test('semantic tokens unique',()=>assert.equal(new Set(semanticTokens).size,semanticTokens.length));
