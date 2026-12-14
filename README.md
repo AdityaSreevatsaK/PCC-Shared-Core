@@ -11,4 +11,4 @@ tsc -p tsconfig.json
 node --test tests/*.test.cjs
 ```
 
-This is a draft contract, not a released package. Consumers must agree the wire format, pin an exact reviewed revision and verify compatibility before adoption. Runtime validation of domain payloads belongs at the receiving boundary. See [contract notes](docs/CONTRACTS.md).
+This is a foundation contract candidate, not a released package. Consumers must agree the wire format, pin an exact reviewed revision and verify compatibility before adoption. Runtime validation of domain payloads belongs at the receiving boundary. See [contract notes](docs/CONTRACTS.md).
